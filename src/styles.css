@@ -1,0 +1,346 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-teal: var(--teal);
+  --color-teal-foreground: var(--teal-foreground);
+  --color-cream: var(--cream);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --font-arabic: 'Amiri', serif;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --shadow-soft: 0 4px 24px -8px color-mix(in oklab, var(--teal) 18%, transparent);
+  --shadow-glow: 0 0 40px -10px color-mix(in oklab, var(--gold) 50%, transparent);
+  --shadow-glass: 0 8px 32px -12px color-mix(in oklab, var(--teal) 22%, transparent);
+
+  --gradient-cream: linear-gradient(180deg, oklch(0.985 0.012 85) 0%, oklch(0.965 0.018 80) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.11 80), oklch(0.7 0.13 75));
+  --gradient-teal: linear-gradient(135deg, oklch(0.32 0.04 195), oklch(0.24 0.05 200));
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Light Mode */
+  --bg-mesh-1: #FDFBF7; /* Cream */
+  --bg-mesh-2: #E5E7EB; /* Soft Gray */
+  --glass-bg: rgba(255, 255, 255, 0.85); /* Slightly more solid for readability */
+  --nav-bg: rgba(255, 255, 255, 0.7);
+  --text-primary: #0D3B3F !important; 
+   --heading: #0D3B3F !important;
+  --text-secondary: #4A6D70 !important;
+  --accent-gold: #C5A059; /* Rich Gold */
+
+  /* Cream #FDFBF7 */
+  --cream: oklch(0.985 0.012 85);
+  --background: oklch(0.985 0.012 85);
+  --foreground: oklch(0.24 0.045 200);
+
+  --card: oklch(1 0.005 85);
+  --card-foreground: oklch(0.24 0.045 200);
+  --popover: oklch(1 0.005 85);
+  --popover-foreground: oklch(0.24 0.045 200);
+
+  /* Deep Teal #0D3B3F */
+  --teal: oklch(0.32 0.045 200);
+  --teal-foreground: oklch(0.985 0.012 85);
+  --primary: oklch(0.32 0.045 200);
+  --primary-foreground: oklch(0.985 0.012 85);
+
+  --secondary: oklch(0.94 0.018 85);
+  --secondary-foreground: oklch(0.32 0.045 200);
+  --muted: oklch(0.93 0.015 85);
+  --muted-foreground: oklch(0.48 0.03 200);
+  --accent: oklch(0.92 0.025 85);
+  --accent-foreground: oklch(0.32 0.045 200);
+
+  /* Muted Gold #C5A059 */
+  --gold: oklch(0.74 0.105 80);
+  --gold-foreground: oklch(0.22 0.04 200);
+
+  --destructive: oklch(0.55 0.18 28);
+  --destructive-foreground: oklch(0.985 0.012 85);
+  --border: oklch(0.88 0.018 85);
+  --input: oklch(0.91 0.015 85);
+  --ring: oklch(0.74 0.105 80);
+}
+
+
+.dark {
+  /* ... keep your other variables ... */
+  --bg-mesh-1: #050708; /* Pure Onyx */
+  --bg-mesh-2: #0F172A; /* Deep Midnight */
+  --text-primary: #FFFFFF !important; /* Force White */
+  --heading: #FFFFFF !important;
+  --text-secondary: #D1D5DB !important;
+  --accent-gold: #FBBF24 !important;
+  --glass-bg: rgba(15, 23, 25, 0.92); /* Darker glass to make white text pop */
+
+  --background: #050708;
+  --foreground: #F3F4F6;
+  --card: rgba(18, 22, 25, 0.88);
+  --card-foreground: #F3F4F6;
+  --popover: rgba(18, 22, 25, 0.8);
+  --popover-foreground: #F3F4F6;
+  --primary: #F3F4F6;
+  --primary-foreground: #050708;
+  --teal: #D1D5DB;
+  --teal-foreground: #050708;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #F3F4F6;
+  --muted: rgba(255, 255, 255, 0.12);
+  --muted-foreground: #D1D5DB;
+  --accent: rgba(255, 255, 255, 0.08);
+  --accent-foreground: #F3F4F6;
+  --gold: #FBBF24;
+  --gold-foreground: #050708;
+  --destructive: #F87171;
+  --destructive-foreground: #050708;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: #FBBF24;
+}
+
+.dark .font-arabic {
+  color: #FFFBF2;
+  text-shadow: 0 5px 15px rgba(255, 251, 242, 0.25);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background: linear-gradient(180deg, var(--bg-mesh-1), var(--bg-mesh-2));
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-bottom: 100px;
+  }
+  h1, h2, h3, h4 {
+    color: var(--heading);
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .text-muted-foreground, .text-muted {
+    color: var(--text-secondary) !important;
+  }
+}
+
+@layer utilities {
+  .font-arabic { font-family: var(--font-arabic); }
+  .font-display { font-family: var(--font-display); }
+/* Add this to your global index.css */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* This forces everything to the center */
+  width: 100%;
+  max-width: 100vw;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* Force every glass card to stay centered */
+.glass {
+  width: 92%; /* Gives a nice margin on mobile */
+  max-width: 450px;
+  margin-left: auto;
+  margin-right: auto;
+}
+  /* iOS 26 Ultra-Glass */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(40px) saturate(1.6);
+    -webkit-backdrop-filter: blur(40px) saturate(1.6);
+    border: 1px solid var(--border);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -0.5px 0 rgba(255, 255, 255, 0.04);
+  }
+  .glass-strong {
+    background: var(--glass-bg);
+    backdrop-filter: blur(48px) saturate(1.8);
+    -webkit-backdrop-filter: blur(48px) saturate(1.8);
+    border: 1px solid var(--border);
+  }
+  .glass-teal {
+    background: color-mix(in oklab, var(--teal) 78%, transparent);
+    backdrop-filter: blur(40px) saturate(1.4);
+    -webkit-backdrop-filter: blur(40px) saturate(1.4);
+    border: 0.5px solid rgba(255, 255, 255, 0.18);
+  }
+  .haptic { transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .haptic:active { transform: scale(0.96); }
+  .ripple {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple 0.55s ease-out;
+  }
+  @keyframes ripple {
+    to {
+      transform: translate(-50%, -50%) scale(1.8);
+      opacity: 0;
+    }
+  }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-glass { box-shadow: var(--shadow-glass); }
+  .bg-gradient-gold { background: var(--gradient-gold); }
+  .bg-gradient-teal { background: var(--gradient-teal); }
+
+  @keyframes golden-glow {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--gold) 60%, transparent); }
+    50% { box-shadow: 0 0 60px 20px color-mix(in oklab, var(--gold) 40%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--gold) 0%, transparent); }
+  }
+  .animate-golden-glow { animation: golden-glow 2.4s ease-out; }
+
+  @keyframes gentle-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .animate-gentle-float { animation: gentle-float 4s ease-in-out infinite; }
+
+  .bayan-input {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid color-mix(in oklab, var(--gold) 20%, transparent);
+    background: color-mix(in oklab, var(--cream) 60%, transparent);
+    padding: 0.7rem 0.95rem;
+    font-size: 0.9rem;
+    color: var(--foreground);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .bayan-input::placeholder { color: color-mix(in oklab, var(--teal) 40%, transparent); }
+  .bayan-input:focus {
+    border-color: color-mix(in oklab, var(--gold) 60%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold) 14%, transparent);
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .bayan-skeleton {
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--teal) 6%, transparent) 0%,
+      color-mix(in oklab, var(--gold) 14%, transparent) 50%,
+      color-mix(in oklab, var(--teal) 6%, transparent) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite linear;
+    border-radius: 8px;
+  }
+
+  .bayan-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--gold) 0%,
+      var(--gold) var(--p, 0%),
+      color-mix(in oklab, var(--teal) 14%, transparent) var(--p, 0%),
+      color-mix(in oklab, var(--teal) 14%, transparent) 100%
+    );
+    outline: none;
+  }
+  .bayan-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 2px 6px color-mix(in oklab, var(--teal) 30%, transparent);
+    cursor: pointer;
+  }
+  .bayan-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    cursor: pointer;
+  }
+
+  /* iOS 26 Dynamic Mesh Background */
+  .bayan-mesh {
+    position: fixed;
+    inset: -20%;
+    z-index: -10;
+    pointer-events: none;
+    opacity: 0.3;
+    background:
+    radial-gradient(40% 40% at 80% 20%, rgba(197, 160, 89, 0.15), transparent),
+    radial-gradient(50% 50% at 20% 80%, rgba(13, 59, 63, 0.2), transparent),
+    var(--bg-mesh-1);
+    filter: blur(24px) saturate(1.05);
+    animation: mesh-drift 28s ease-in-out infinite alternate;
+  }
+  .dark .bayan-mesh {
+    opacity: 0.1;
+  }
+  @keyframes mesh-drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    33%  { transform: translate3d(2%, -1.5%, 0) scale(1.04); }
+    66%  { transform: translate3d(-2%, 2%, 0) scale(1.02); }
+    100% { transform: translate3d(1%, 1%, 0) scale(1.05); }
+  }
+
+  .ios-segmented {
+    background: rgba(13, 59, 63, 0.06);
+    border: 0.5px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    border-radius: 999px;
+    padding: 3px;
+    display: inline-flex;
+    width: 100%;
+  }
+}
